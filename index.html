@@ -1,152 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>General Moyenne Calculator</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            padding: 20px;
-        }
-        h1 {
-            text-align: center;
-        }
-        table {
-            width: 100%;
-            max-width: 900px;
-            margin: auto;
-            border-collapse: collapse;
-            background: white;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
-        }
-        th {
-            background: #2c7be5;
-            color: white;
-        }
-        input {
-            width: 80px;
-            padding: 5px;
-        }
-        button {
-            display: block;
-            margin: 20px auto;
-            padding: 12px 25px;
-            font-size: 16px;
-            background: #28a745;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-        button:hover {
-            background: #218838;
-        }
-        .final {
-            font-weight: bold;
-        }
-        #moyenne {
-            text-align: center;
-            font-size: 22px;
-            color: #333;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semester Moyenne Calculator</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #6366f1, #9333ea);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:30px 10px;
+}
+
+.container{
+    background:#ffffff;
+    width:100%;
+    max-width:480px;
+    padding:28px;
+    border-radius:18px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.25);
+}
+
+h2{
+    text-align:center;
+    margin:0 0 8px 0;
+    color:#4c1d95;
+}
+
+.subtitle{
+    text-align:center;
+    color:#555;
+    font-size:14px;
+    margin-bottom:22px;
+}
+
+.module{
+    border:1px solid #eee;
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:14px;
+    background:#fafafa;
+}
+
+.module h4{
+    margin:0 0 8px 0;
+    font-size:15px;
+    color:#1f2937;
+}
+
+input{
+    width:100%;
+    padding:9px;
+    margin-top:6px;
+    margin-bottom:6px;
+    border-radius:8px;
+    border:1px solid #d1d5db;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#7c3aed;
+    box-shadow:0 0 0 2px rgba(124,58,237,0.2);
+}
+
+.result{
+    margin-top:6px;
+    font-weight:bold;
+    color:#166534;
+}
+
+.total{
+    margin-top:22px;
+    padding:14px;
+    border-radius:12px;
+    background:#ede9fe;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    color:#312e81;
+}
+</style>
 </head>
+
 <body>
+<div class="container">
 
-<h1>General Moyenne Calculator</h1>
+<h2>Semester 3 – Moyenne</h2>
+<div class="subtitle">Automatic calculation • Exam 60% • TD/TP 40%</div>
 
-<table>
-    <tr>
-        <th>Module</th>
-        <th>Coef</th>
-        <th>Exam (/20)</th>
-        <th>TP / TD (/20)</th>
-        <th>Final Module Grade</th>
-    </tr>
+<div class="module" data-coef="3">
+<h4>Algorithmes Distribués</h4>
+<input class="exam" placeholder="Exam /20">
+<input class="tp" placeholder="TD or TP /20">
+<div class="result">Final: <span>0.00</span></div>
+</div>
 
-    <tr>
-        <td>Algorithmes Distribués</td>
-        <td>3</td>
-        <td><input type="number" class="exam" step="0.01"></td>
-        <td><input type="number" class="tp" step="0.01"></td>
-        <td class="final"></td>
-    </tr>
+<div class="module" data-coef="3">
+<h4>Qualité de Service dans les Réseaux</h4>
+<input class="exam" placeholder="Exam /20">
+<input class="tp" placeholder="TD or TP /20">
+<div class="result">Final: <span>0.00</span></div>
+</div>
 
-    <tr>
-        <td>Qualité de Service</td>
-        <td>3</td>
-        <td><input type="number" class="exam" step="0.01"></td>
-        <td><input type="number" class="tp" step="0.01"></td>
-        <td class="final"></td>
-    </tr>
+<div class="module" data-coef="3">
+<h4>Réseaux Sans Fils</h4>
+<input class="exam" value="9.25" placeholder="Exam /20">
+<input class="tp" value="17" placeholder="TD or TP /20">
+<div class="result">Final: <span>0.00</span></div>
+</div>
 
-    <tr>
-        <td>Réseaux Sans Fils</td>
-        <td>3</td>
-        <td><input type="number" class="exam" step="0.01" value="9.25"></td>
-        <td><input type="number" class="tp" step="0.01" value="17"></td>
-        <td class="final"></td>
-    </tr>
+<div class="module" data-coef="3">
+<h4>CIDR</h4>
+<input class="exam" placeholder="Exam /20">
+<input class="tp" placeholder="TD or TP /20">
+<div class="result">Final: <span>0.00</span></div>
+</div>
 
-    <tr>
-        <td>Infrastructure Réseaux</td>
-        <td>3</td>
-        <td><input type="number" class="exam" step="0.01"></td>
-        <td><input type="number" class="tp" step="0.01"></td>
-        <td class="final"></td>
-    </tr>
+<div class="module" data-coef="2">
+<h4>Mobilité dans les Réseaux</h4>
+<input class="exam" placeholder="Exam /20">
+<input class="tp" placeholder="TD or TP /20">
+<div class="result">Final: <span>0.00</span></div>
+</div>
 
-    <tr>
-        <td>Mobilité Réseaux</td>
-        <td>2</td>
-        <td><input type="number" class="exam" step="0.01"></td>
-        <td><input type="number" class="tp" step="0.01"></td>
-        <td class="final"></td>
-    </tr>
+<div class="module" data-coef="2">
+<h4>Cloud et Virtualisation</h4>
+<input class="exam" placeholder="Exam /20">
+<input class="tp" placeholder="TD or TP /20">
+<div class="result">Final: <span>0.00</span></div>
+</div>
 
-    <tr>
-        <td>Cloud & Virtualisation</td>
-        <td>2</td>
-        <td><input type="number" class="exam" step="0.01"></td>
-        <td><input type="number" class="tp" step="0.01"></td>
-        <td class="final"></td>
-    </tr>
-</table>
+<div class="module" data-coef="1" data-ethic="true">
+<h4>Ethique Académique et Déontologie</h4>
+<input class="exam" placeholder="Exam /20">
+<div class="result">Final: <span>0.00</span></div>
+</div>
 
-<button onclick="calculate()">Calculate Moyenne</button>
+<div class="total">
+General Moyenne: <span id="moyenne">0.00</span>
+</div>
 
-<div id="moyenne"></div>
+</div>
 
 <script>
-function calculate() {
-    const rows = document.querySelectorAll("table tr");
+function calculate(){
     let total = 0;
     let coefSum = 0;
 
-    rows.forEach((row, index) => {
-        if (index === 0) return;
+    document.querySelectorAll(".module").forEach(mod => {
+        const coef = parseFloat(mod.dataset.coef);
+        const exam = parseFloat(mod.querySelector(".exam").value) || 0;
+        const tpInput = mod.querySelector(".tp");
+        const tp = tpInput ? parseFloat(tpInput.value) || 0 : 0;
 
-        const coef = parseFloat(row.cells[1].innerText);
-        const exam = parseFloat(row.querySelector(".exam").value) || 0;
-        const tp = parseFloat(row.querySelector(".tp").value) || 0;
+        const final = mod.dataset.ethic ? exam : (exam * 0.6 + tp * 0.4);
+        mod.querySelector("span").innerText = final.toFixed(2);
 
-        const finalGrade = (exam * 0.6) + (tp * 0.4);
-        row.querySelector(".final").innerText = finalGrade.toFixed(2);
-
-        total += finalGrade * coef;
+        total += final * coef;
         coefSum += coef;
     });
 
-    const moyenne = coefSum ? (total / coefSum).toFixed(2) : 0;
     document.getElementById("moyenne").innerText =
-        "General Moyenne = " + moyenne;
+        coefSum ? (total / coefSum).toFixed(2) : "0.00";
 }
+
+document.addEventListener("input", calculate);
+calculate();
 </script>
 
 </body>
